@@ -105,6 +105,24 @@
 				<div class="content">
 					<ul class="alt">
 						<li>
+							<b>Physiological wearable-derived signals in bipolar disorder: A scoping review of
+								naturalistic studies</b><br>
+							Clàudia Valenzuela-Pascual, Ruth Voltà-Solerdelcoll, Marta Korniyenko, Mari Skoge, Clara
+							Escala, Vincenzo Oliva, Michele De Prisco, Ariadna Mas, Gerard Anmella, Eduard Vieta, Diego
+							Hidalgo-Mazzei.<br><i>Journal of Affective Disorders</i>.
+							2026<br> [ <a href="https://doi.org/10.1016/j.jad.2026.122688">Paper</a> ]
+						</li>
+						<li>
+							<b>The Effect of Bipolar Disorder Illness Course on Physiological Digital Signals:
+								Observational Study</b><br>
+							Clàudia Valenzuela-Pascual, Marina Garriga, Roger Borràs, Ruth Voltà-Solerdelcoll, Marta
+							Korniyenko, Ariadna Mas, Clara Escala, Peter de Looff, Gerard Anmella, Antonio Benabarre,
+							Isabella Pacchiarotti, Anna Bastidas, Isabel Agasi, Meritxell González-Campos, Iria Grande,
+							Cristina Romero-López-Alberca, Cecilia Muñoz-Doña, Ana Catalan, Esteban Sepulveda, Eduard
+							Vieta, Marc Valentí, Diego Hidalgo-Mazzei.<br><i>JMIR Mental Health</i>.
+							2026<br> [ <a href="https://doi.org/10.2196/94737">Paper</a> ]
+						</li>
+						<li>
 							<b>State-dependent skin temperature increase during manic episodes of bipolar
 								disorder</b><br>
 							Clàudia Valenzuela-Pascual, Rocío G. Lamberti, Ariadna Mas, Roger Borràs, Gerard
@@ -421,14 +439,22 @@
 				description: "Bipolar and depressive disorders research group",
 				people: ["Diego Hidalgo-Mazzei", "Eduard Vieta"],
 				url: "https://www.clinicbarcelona.org/en/idibaps/research-groups/bipolar-and-depressive-disorders"
+			},
+			{
+				name: "Hospital Clínico Universidad de Chile",
+				city: "Santiago de Chile, Chile",
+				lat: -33.4207, lng: -70.6530,
+				color: "#ff924c",
+				description: null,
+				people: [],
+				url: null
 			}
 		];
 
 		const collabMap = L.map('collab-map', { zoomControl: true, attributionControl: true });
 
-		L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-			subdomains: 'abcd',
+		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 			maxZoom: 19
 		}).addTo(collabMap);
 
@@ -449,7 +475,7 @@
 				</div>
 				<div class="collab-popup-body">
 					${u.description ? `<p class="collab-popup-desc">${u.description}</p>` : ''}
-					<div class="collab-popup-people">${peopleHtml}</div>
+					${peopleHtml ? `<div class="collab-popup-people">${peopleHtml}</div>` : ''}
 					${u.url ? `<a class="collab-popup-link" href="${u.url}" target="_blank" rel="noopener">Visit group</a>` : ''}
 				</div>`;
 
